@@ -1,37 +1,37 @@
 # AEGIS Agent Engineering
 
-Sistema de agentes de IA isolados, com permissoes por agente, segredos fora do
+Sistema de agentes de IA isolados, com permissões por agente, segredos fora do
 alcance do agente e humano aprovando o que sai.
 
-Construido por Rafael Silva (SD82iTech) com Lester, em 20 de dezembro de 2026.
+Construído por Rafael Silva (SD82iTech) com Lester, em 20 de dezembro de 2026.
 
 ## O desenho
 
-- **Sofia**, agente de seguranca holistica, trabalha numa VM isolada
-  (Alpine Linux), sem acesso a rede de casa nem as contas do dono.
-- **API de ferramentas**: cada agente tem token proprio, permissao do que
+- **Sofia**, agente de segurança holística, trabalha numa VM isolada
+  (Alpine Linux), sem acesso à rede de casa nem às contas do dono.
+- **API de ferramentas**: cada agente tem token próprio, permissão do que
   pode usar e toda chamada fica registrada em log.
-- **Segredo fora da VM**: o modelo de linguagem e chamado pela API, fora da
-  sandbox. A agente recebe so a resposta, nunca a chave.
-- **Identidade e conhecimento**: a agente sabe quem e, onde esta e quais
-  arquivos tem, em vez de responder como modelo generico.
-- **Esteira de conteudo**: lista de produtos entra, a agente cura os
-  melhores com motivo e legenda, e tudo cai numa fila aguardando aprovacao
+- **Segredo fora da VM**: o modelo de linguagem é chamado pela API, fora da
+  sandbox. A agente recebe só a resposta, nunca a chave.
+- **Identidade e conhecimento**: a agente sabe quem é, onde está e quais
+  arquivos tem, em vez de responder como modelo genérico.
+- **Esteira de conteúdo**: lista de produtos entra, a agente cura os
+  melhores com motivo e legenda, e tudo cai numa fila aguardando aprovação
   humana antes de publicar.
-- **Painel unico**: chat, fila de publicacao, relatorios e execucao
-  confirmada na VM, num endereco so.
+- **Painel único**: chat, fila de publicação, relatórios e execução
+  confirmada na VM, num endereço só.
 
-## Papeis
+## Papéis
 
 - Rafael decide e aprova.
-- Lester constroi, coordena e confere.
+- Lester constrói, coordena e confere.
 - Sofia executa dentro da sandbox.
 
 ## Documentos
 
-- `docs/arquitetura.md` - componentes e fluxo
-- `docs/missoes.md` - primeiras missoes da Sofia
-- `docs/seguranca.md` - decisoes de seguranca
+- `docs/arquitetura.md` — componentes e fluxo
+- `docs/missoes.md` — primeiras missões da Sofia
+- `docs/seguranca.md` — decisões de segurança
 
-O metodo completo, passo a passo, faz parte do curso pago da SD82iTech.
-Este repositorio e a vitrine e o registro publico do trabalho.
+O método completo, passo a passo, faz parte do curso pago da SD82iTech.
+Este repositório é a vitrine e o registro público do trabalho.

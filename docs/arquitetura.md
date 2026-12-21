@@ -1,16 +1,16 @@
 # Arquitetura
 
 ```
-Rafael --aprova--> Painel (chat, fila, relatorios)
+Rafael --aprova--> Painel (chat, fila, relatórios)
                       |
-Lester --coordena--> API de ferramentas (token, permissao, log)
+Lester --coordena--> API de ferramentas (token, permissão, log)
                       |                    |
                       |              modelo de linguagem
                       |              (chave fora da VM)
                       v
                  VM isolada da Sofia
-                 (projetos, scripts, relatorios)
+                 (projetos, scripts, relatórios)
 ```
 
-Automacoes de trabalho rodam dentro da VM. A portaria, a chave e o painel
-rodam fora. Conteudo gerado cai na fila e so publica com aprovacao humana.
+Automações de trabalho rodam dentro da VM. A portaria, a chave e o painel
+rodam fora. Conteúdo gerado cai na fila e só publica com aprovação humana.
