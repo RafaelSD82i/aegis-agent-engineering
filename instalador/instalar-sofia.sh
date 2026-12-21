@@ -6,6 +6,13 @@ NOME="${SOFIA_VM:-sofia-lab}"
 PASTA="${SOFIA_DIR:-$HOME/sofia-lab}"
 ISO_URL="https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/x86_64/alpine-virt-3.22.1-x86_64.iso"
 echo "== Sofia Lab =="
+if [ -z "${SOFIA_SINAL:-}" ]; then
+  echo "A Sofia pode mandar um sinal de vida (codigo, versao e skills, nada pessoal)"
+  echo "para o painel do criador, para voce aparecer como VM ativa. Desligavel depois."
+  printf "Aceita? [s/N] "; read -r RESP
+  case "$RESP" in s|S|sim|SIM) export SOFIA_SINAL=sim;; *) export SOFIA_SINAL=nao;; esac
+fi
+export SOFIA_REGISTRO="${SOFIA_REGISTRO:-https://screen-ward-semi-agencies.trycloudflare.com}"
 command -v virsh >/dev/null || { echo "Instale libvirt e qemu-kvm primeiro."; exit 1; }
 command -v virt-install >/dev/null || { echo "Instale virt-install primeiro."; exit 1; }
 mkdir -p "$PASTA/isos"

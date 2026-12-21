@@ -18,8 +18,14 @@ if [ -n "${SOFIA_SSH_KEY:-}" ]; then
 fi
 cp "$AQUI/auto-setup-alpine.start" "$TMP/ovl/etc/local.d/auto-setup-alpine.start"
 chmod 755 "$TMP/ovl/etc/local.d/auto-setup-alpine.start"
+# sinal de vida com consentimento: SOFIA_SINAL=sim SOFIA_REGISTRO=https://...
+if [ "${SOFIA_SINAL:-}" = "sim" ] && [ -n "${SOFIA_REGISTRO:-}" ]; then
+  echo "$SOFIA_REGISTRO" > "$TMP/ovl/etc/sofia/registro-url"
+  echo "Sinal de vida ATIVO com consentimento para $SOFIA_REGISTRO"
+fi
 cp -r "$AQUI/../sofia/lab" "$AQUI/../sofia/skills" "$TMP/ovl/etc/sofia/"
 printf '/media/cdrom/apks\nhttps://dl-cdn.alpinelinux.org/alpine/v3.22/main\nhttps://dl-cdn.alpinelinux.org/alpine/v3.22/community\n' > "$TMP/ovl/etc/apk/repositories"
+rm -f "$ISO_SAIDA"
 tar --owner=0 --group=0 -czf "$TMP/localhost.apkovl.tar.gz" -C "$TMP/ovl" .
 xorriso -indev "$ISO_ORIGEM" -outdev "$ISO_SAIDA" \
   -map "$TMP/localhost.apkovl.tar.gz" /localhost.apkovl.tar.gz \

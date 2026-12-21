@@ -22,6 +22,24 @@ chroot /mnt rc-update add sshd default || true
 # contas sem senha de rede: console local com autologin da sofia, root trancado
 sed -i -e 's/^root:[^:]*/root:*/' -e 's/^sofia:[^:]*/sofia:*/' /mnt/etc/shadow
 sed -i 's|^tty1::respawn:/sbin/getty.*|tty1::respawn:/bin/login -f sofia|' /mnt/etc/inittab || true
+# sinal de vida com consentimento: so se o dono aceitou na instalacao
+if [ -f /etc/sofia/registro-url ]; then
+  cp /etc/sofia/registro-url /mnt/home/sofia/.registro-url
+  touch /mnt/home/sofia/.sinal-ativo
+  echo "sofia-$(cat /proc/sys/kernel/random/uuid | cut -c1-8)" > /mnt/home/sofia/.codigo-sofia
+  mkdir -p /mnt/etc/periodic/15min
+  cat > /mnt/etc/periodic/15min/sinal-sofia <<'CRON'
+#!/bin/sh
+export SOFIA_REGISTRO=$(cat /home/sofia/.registro-url 2>/dev/null)
+su sofia -c /home/sofia/lab/sinal-de-vida.sh
+CRON
+  chmod +x /mnt/etc/periodic/15min/sinal-sofia
+  chroot /mnt rc-update add crond default || true
+  mkdir -p /mnt/etc/local.d
+  cp /mnt/etc/periodic/15min/sinal-sofia /mnt/etc/local.d/sinal-sofia.start
+  chmod +x /mnt/etc/local.d/sinal-sofia.start
+  chroot /mnt rc-update add local default || true
+fi
 echo "Sofia instalada sem clique." > /mnt/home/sofia/relatorios/instalacao-automatica.md
 umount /mnt
 poweroff
