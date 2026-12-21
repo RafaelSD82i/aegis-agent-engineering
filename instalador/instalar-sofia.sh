@@ -12,10 +12,19 @@ mkdir -p "$PASTA/isos"
 [ -f "$PASTA/isos/alpine.iso" ] || curl -L "$ISO_URL" -o "$PASTA/isos/alpine.iso"
 # rede do usuario: NAT de saida, sem entrada da rede da casa
 virsh -c qemu:///session dominfo "$NOME" >/dev/null 2>&1 && { echo "VM $NOME ja existe."; exit 0; }
+ISO_BOOT="$PASTA/isos/alpine.iso"
+AQUI="$(cd "$(dirname "$0")" && pwd)"
+if command -v xorriso >/dev/null && [ -f "$AQUI/automatico/gerar-iso-automatica.sh" ]; then
+  bash "$AQUI/automatico/gerar-iso-automatica.sh" "$ISO_BOOT" "$PASTA/isos/sofia-automatica.iso"
+  ISO_BOOT="$PASTA/isos/sofia-automatica.iso"
+  echo "ISO automatico: a VM instala sozinha e desliga ao terminar. Ligue de novo para usar."
+else
+  echo "Sem xorriso: instalacao manual. Instale xorriso para o modo sem clique."
+fi
 virt-install --connect qemu:///session --name "$NOME" --memory 3072 --vcpus 2 \
   --disk path="$PASTA/sofia.qcow2",size=20,format=qcow2 \
-  --cdrom "$PASTA/isos/alpine.iso" \
+  --cdrom "$ISO_BOOT" \
   --network user \
   --os-variant alpinelinux3.20 --graphics spice --noautoconsole
 virsh -c qemu:///session autostart "$NOME" || true
-echo "VM criada. Abra no virt-manager, instale o Alpine e rode sofia/preparar-sofia.sh dentro dela."
+echo "VM criada. No modo automatico ela instala sozinha e desliga; ligue de novo e entre como sofia."

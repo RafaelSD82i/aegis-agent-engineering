@@ -1,0 +1,21 @@
+KEYMAPOPTS="us us"
+HOSTNAMEOPTS="-n sofia-lab"
+DEVDOPTS=mdev
+INTERFACESOPTS="auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet dhcp
+"
+DNSOPTS=none
+TIMEZONEOPTS="-z America/Sao_Paulo"
+PROXYOPTS=none
+APKREPOSOPTS="-1"
+USEROPTS="-a -u -g wheel,netdev sofia"
+USERSSHKEY="none"
+SSHDOPTS=openssh
+NTPOPTS=chrony
+DISKOPTS="-m sys /dev/vda"
+LBUOPTS=none
+APKCACHEOPTS=none
+export ERASE_DISKS=/dev/vda

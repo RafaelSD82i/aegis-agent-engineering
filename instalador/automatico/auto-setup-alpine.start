@@ -1,0 +1,27 @@
+#!/bin/sh
+# Instalacao sem clique: roda uma vez no boot do ISO automatico.
+exec >/tmp/sofia-autoinstall.log 2>&1
+set -x
+rm -f /etc/local.d/auto-setup-alpine.start
+rm -f /etc/runlevels/default/local
+timeout 900 setup-alpine -ef /etc/auto-setup-alpine/answers || exit 1
+# setup-alpine desmonta o sistema novo; remontar a raiz instalada
+mkdir -p /mnt
+for p in /dev/vda3 /dev/vda2 /dev/vda1; do
+  mount "$p" /mnt 2>/dev/null && [ -f /mnt/etc/alpine-release ] && break
+  umount /mnt 2>/dev/null
+done
+[ -f /mnt/etc/alpine-release ] || exit 1
+cp /etc/resolv.conf /mnt/etc/resolv.conf 2>/dev/null || true
+chroot /mnt /bin/sh -c 'apk update && apk add bash curl wget git python3 py3-pip htop nano jq tmux rsync openssh bind-tools iputils nmap nftables sudo gnupg py3-requests tzdata'
+mkdir -p /mnt/home/sofia/lab /mnt/home/sofia/relatorios/aprendizado /mnt/home/sofia/projetos
+cp -r /etc/sofia/lab/* /mnt/home/sofia/lab/ 2>/dev/null || true
+cp -r /etc/sofia/skills /mnt/home/sofia/skills 2>/dev/null || true
+chroot /mnt chown -R sofia:sofia /home/sofia
+chroot /mnt rc-update add sshd default || true
+# contas sem senha de rede: console local com autologin da sofia, root trancado
+sed -i -e 's/^root:[^:]*/root:*/' -e 's/^sofia:[^:]*/sofia:*/' /mnt/etc/shadow
+sed -i 's|^tty1::respawn:/sbin/getty.*|tty1::respawn:/bin/login -f sofia|' /mnt/etc/inittab || true
+echo "Sofia instalada sem clique." > /mnt/home/sofia/relatorios/instalacao-automatica.md
+umount /mnt
+poweroff
